@@ -101,3 +101,8 @@ h2.title em {
 footer {
   text-align: center;
 }
+
+.filter-summary {
+  font-size: 80%;
+  opacity: 0.6;
+}

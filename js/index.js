@@ -132,11 +132,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   getRandomEpisodeButton.addEventListener("click", (event) => {
     event.preventDefault();
 
-    // use what's currently shown in the filters, rather than a separate copy
-    const episodes = filterEpisodes(episodeData, filters.getOptions()),
+    // use what's currently selected in the filters, rather than a separate copy
+    const options = filters.getControlOptions(),
+      episodes = filterEpisodes(episodeData, options),
       episode = pickRandom(episodes);
 
+    setOptions(options);
+
     renderResults(episode ? [episode] : [], episodeListElement);
+
+    const summary = document.createElement("p");
+
+    summary.className = "filter-summary";
+    summary.textContent = `Picked from ${episodes.length} episodes matching: ${options.episodeTypes.join(" + ") || "no types"}, seasons ${options.season.join(", ") || "none"}, rating ${options.minRating}+${options.excludeWatched ? ", unwatched only" : ""}`;
+
+    episodeListElement.prepend(summary);
 
     browseElement.setAttribute("hidden", "");
     episodeListElement.removeAttribute("hidden");
