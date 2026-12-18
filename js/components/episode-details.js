@@ -19,11 +19,7 @@ export class EpisodeDetails extends Base {
     const buttons = clonedNode.querySelectorAll("button");
 
     buttons.forEach((button) => {
-      button.addEventListener("mousedown", (event) => {
-        if (event.button !== 0) {
-          return;
-        }
-
+      button.addEventListener("click", (event) => {
         event.preventDefault();
 
         button.dispatchEvent(
