@@ -141,13 +141,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     renderResults(episode ? [episode] : [], episodeListElement);
 
-    const summary = document.createElement("p");
-
-    summary.className = "filter-summary";
-    summary.textContent = `Picked from ${episodes.length} episodes matching: ${options.episodeTypes.join(" + ") || "no types"}, seasons ${options.season.join(", ") || "none"}, rating ${options.minRating}+${options.excludeWatched ? ", unwatched only" : ""}`;
-
-    episodeListElement.prepend(summary);
-
     browseElement.setAttribute("hidden", "");
     episodeListElement.removeAttribute("hidden");
     searchElement.setAttribute("hidden", "");
