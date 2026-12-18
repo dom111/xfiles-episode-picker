@@ -149,6 +149,7 @@ export class EpisodeFilters extends Base {
     });
 
     minRating.value = options.minRating;
+    ratingValue.textContent = minRating.value;
 
     minRating.addEventListener("input", () => {
       const options = this.getOptions();
