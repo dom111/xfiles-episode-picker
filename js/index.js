@@ -49,9 +49,7 @@ const filterEpisodes = (episodes, options) => {
       words.some((word) => {
         const regex = new RegExp(word, "i");
 
-        return textFields.some((textField) =>
-          episode[textField].match(regex),
-        );
+        return textFields.some((textField) => episode[textField].match(regex));
       }),
     );
   }
@@ -131,14 +129,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   mainElement.classList.remove("loading");
 
   // random episode action
-  getRandomEpisodeButton.addEventListener("mousedown", (event) => {
-    if (event.button !== 0) {
-      return;
-    }
-
+  getRandomEpisodeButton.addEventListener("click", (event) => {
     event.preventDefault();
 
-    const episodes = filterEpisodes(episodeData, getOptions()),
+    // use what's currently shown in the filters, rather than a separate copy
+    const episodes = filterEpisodes(episodeData, filters.getOptions()),
       episode = pickRandom(episodes);
 
     renderResults(episode ? [episode] : [], episodeListElement);
@@ -154,11 +149,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   // browse episodes actions
-  browseButton.addEventListener("mousedown", (event) => {
-    if (event.button !== 0) {
-      return;
-    }
-
+  browseButton.addEventListener("click", (event) => {
     event.preventDefault();
 
     emptyElement(episodeListElement);
@@ -174,11 +165,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // season selector buttons
   browseSeasonButtons.forEach((button) => {
-    button.addEventListener("mousedown", async (event) => {
-      if (event.button !== 0) {
-        return;
-      }
-
+    button.addEventListener("click", async (event) => {
       event.preventDefault();
 
       const season = event.target.dataset.season;
@@ -215,11 +202,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     setOptions(event.detail.options);
   });
 
-  showFilters.addEventListener("mousedown", (event) => {
-    if (event.button !== 0) {
-      return;
-    }
-
+  showFilters.addEventListener("click", (event) => {
     event.preventDefault();
 
     randomEpisodeFiltersElement.removeAttribute("hidden");
@@ -227,11 +210,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     hideFilters.removeAttribute("hidden");
   });
 
-  hideFilters.addEventListener("mousedown", (event) => {
-    if (event.button !== 0) {
-      return;
-    }
-
+  hideFilters.addEventListener("click", (event) => {
     event.preventDefault();
 
     randomEpisodeFiltersElement.setAttribute("hidden", "");
@@ -266,11 +245,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     episodeListElement.removeAttribute("hidden");
   });
 
-  searchButton.addEventListener("mousedown", async (event) => {
-    if (event.button !== 0) {
-      return;
-    }
-
+  searchButton.addEventListener("click", async (event) => {
     event.preventDefault();
 
     emptyElement(episodeListElement);
@@ -285,11 +260,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     searchElement.removeAttribute("hidden");
   });
 
-  document.addEventListener("mousedown", (event) => {
-    if (event.button !== 0) {
-      return;
-    }
-
+  document.addEventListener("click", (event) => {
     const [target] = event.composedPath();
 
     if (target.matches(".view-watched")) {
