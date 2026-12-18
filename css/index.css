@@ -38,23 +38,58 @@ fieldset label input {
   margin-right: calc(var(--spacing-base) / 2);
 }
 
-fieldset[data-group="episode-type"] > label, fieldset[data-group="season"] > label {
-  /* TODO: Use grid */
-  float: left;
-  width: 20%;
+fieldset[data-group="episode-type"],
+fieldset[data-group="season"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: calc(var(--spacing-base) / 2) var(--spacing-base);
 }
 
-.episode-info p.image {
-  float: left;
-  margin: 0 var(--spacing-base) 0 0;
-  max-width: calc(var(--spacing-base) * 20);
+fieldset[data-group="episode-type"] > legend,
+fieldset[data-group="season"] > legend {
+  grid-column: 1 / -1;
 }
 
-.episode-info p.airdate,
-.episode-info div.summary,
-.episode-info p.rating,
-.episode-info p.actions {
-  margin-left: calc(var(--spacing-base) * 22);
+fieldset[data-group="episode-type"] > label,
+fieldset[data-group="season"] > label {
+  white-space: nowrap;
+}
+
+.episode-info {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 0 calc(var(--spacing-base) * 2);
+  align-items: start;
+}
+
+.episode-info > * {
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.episode-info > p.image {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  margin: 0;
+}
+
+.episode-info p.image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .episode-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .episode-info > *,
+  .episode-info > p.image {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }
 
 h2.title em {

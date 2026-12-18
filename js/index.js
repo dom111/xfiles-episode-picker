@@ -21,7 +21,7 @@ const filterEpisodes = (episodes, options) => {
     episodes = episodes.filter((episode) => !isWatched(episode.id));
   }
 
-  if (options.season && options.season.length > 0) {
+  if (Array.isArray(options.season)) {
     episodes = episodes.filter((episode) =>
       options.season.includes(String(episode.season)),
     );
@@ -34,7 +34,7 @@ const filterEpisodes = (episodes, options) => {
     );
   }
 
-  if (options.episodeTypes && options.episodeTypes.length > 0) {
+  if (Array.isArray(options.episodeTypes)) {
     episodes = episodes.filter((episode) =>
       options.episodeTypes.includes(episode.episode_type),
     );
@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const episodes = filterEpisodes(episodeData, getOptions()),
       episode = pickRandom(episodes);
 
-    renderResults([episode], episodeListElement);
+    renderResults(episode ? [episode] : [], episodeListElement);
 
     browseElement.setAttribute("hidden", "");
     episodeListElement.removeAttribute("hidden");
