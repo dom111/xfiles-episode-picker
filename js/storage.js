@@ -19,7 +19,15 @@ export const addWatched = (id) => {
   }
 };
 
+// bump to discard previously saved filter options and fall back to defaults
+const OPTIONS_VERSION = "2";
+
 export const getOptions = () => {
+  if (localStorage.getItem("optionsVersion") !== OPTIONS_VERSION) {
+    localStorage.removeItem("options");
+    localStorage.setItem("optionsVersion", OPTIONS_VERSION);
+  }
+
   const options = localStorage.getItem("options");
 
   if (options) {

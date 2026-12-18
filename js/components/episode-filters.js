@@ -162,6 +162,28 @@ export class EpisodeFilters extends Base {
     });
   }
 
+  // read the options straight from the controls, so what's on screen is what's used
+  getControlOptions() {
+    const root = this.shadowRoot,
+      checked = (selector) =>
+        [...root.querySelectorAll(selector)].filter((input) => input.checked);
+
+    return {
+      ...this.getOptions(),
+      excludeWatched: !root.querySelector('input[data-filter="watched"]')
+        .checked,
+      episodeTypes: checked(
+        'input[data-filter="motw"], input[data-filter="mythology"]',
+      ).map((input) => input.dataset.filter),
+      season: checked('input[data-filter="season"]').map(
+        (input) => input.dataset.season,
+      ),
+      minRating: parseFloat(
+        root.querySelector('input[data-filter="rating"]').value,
+      ),
+    };
+  }
+
   getDefaultOptions() {
     const defaultOptionsProp = this.getAttribute("default-options");
 
